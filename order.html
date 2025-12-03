@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>FOOD</title>
+    <link rel="stylesheet" href="./cart_style.css" />
+    <link rel="icon" href="./img/favicon.ico" type="image/x-icon" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- NAVBAR START -->
+    <nav class="bg-gray-900/80 h-14 fixed w-full z-50 py-0 font-serif">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <!-- Logo -->
+          <div class="flex-shrink-0 text-white text-xl">
+            FOOD
+          </div>
+
+          <!-- Desktop menu -->
+          <div class="hidden md:flex space-x-4">
+            <a href="index.html" id="home-button" class="text-white hover:bg-gray-300 px-3 py-2 rounded">Home</a>
+            <button id="cart-button" class="bg-amber-400 hover:bg-yellow-100 text-black px-4 py-2 rounded">
+                My Cart
+              </button>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="md:hidden">
+            <button id="mobile-menu-button" class="text-gray-300 hover:text-white focus:outline-none focus:text-white">
+              <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-gray-800">
+        <a href="#" class="block text-white px-4 py-2 hover:bg-gray-700">Home</a>
+      </div>
+    </nav>
+
+    <!-- NAVBAR END -->
+
+
+
+    <div class="container-fluid g-0">
+      <div class="row min-vh-100" style="padding: 10px;">
+        <div
+          class="col-4"
+          style="
+            background-color: antiquewhite;
+            padding-top: 60px;
+          "
+        >
+          <div class="row">
+            <!-- calorie goal filter -->
+            <div class="mb-4">
+              <label for="calorieFilter" class="block mb-2 font-semibold">Filter by your target calories for this meal:</label>
+              <select id="calorieFilter" class="text-black p-2 rounded">
+                <option value="all">All</option>
+                <option value="restrictive">Restrictive(250-500)</option>
+                <option value="moderate">Moderate(500-750)</option>
+                <option value="open">Open(750-1000)</option>
+              </select>
+            </div>
+            <!-- protein goal filter -->
+            <div class="mb-4">
+              <label for="proteinFilter" class="block mb-2 font-semibold">Filter by your protein goal for this meal:</label>
+              <select id="proteinFilter" class="text-black p-2 rounded">
+                <option value="all">All</option>
+                <option value="low">Low(250-500)</option>
+                <option value="medium">Moderate(500-750)</option>
+                <option value="high">High(750-1000)</option>
+              </select>
+            </div>
+            <!-- Reset Button -->
+            <button id="resetFilters" class="bg-gray-300 text-black px-4 py-2 rounded hover:bg-gray-400 transition">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+        <!-- MENU START -->
+        <div class="col-8" style="padding-top: 60px">
+          <div class="bg-white p-6 rounded-lg shadow-sm">
+            <h3 class="font-semibold mb-4">Menu</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+              <div class="menu-item col-span-2 row-span-2 flex items-center justify-center text-white font-semibold w-48 h-48 overflow-hidden rounded-lg" calories-filter="moderate" protein-filter="high">
+                <img src="./img/margheritaPizza.jpeg" class="w-full h-full object-cover" alt="Gallery Item">
+                <div class="add-to-cart">
+                  <div class="text-center mb-2">
+                    <h5 class="font-bold text-lg text-black">Pizza</h4>
+                    <p class="text-sm text-gray-800">Ingredients: Tomato, Cheese, Basil</p>
+                    <p class="text-sm font-semibold text-gray-500">$29.99</p>
+                  </div>
+                  <a href="#" class="add-btn" data-name="Marghertia Pizza" data-price="29.99">Add to Cart</a>
+                </div>
+              </div>
+              <div class="menu-item col-span-2 row-span-2 flex items-center justify-center text-white font-semibold w-48 h-48 overflow-hidden rounded-lg " calories-filter="open" protein-filter="medium">
+                <img src="./img/meatPizza.jpg" class="w-full h-full object-cover" alt="Gallery Item">
+                <div class="add-to-cart">
+                  <div class="text-center mb-2">
+                    <h5 class="font-bold text-lg text-black">Meat Pizza</h4>
+                    <p class="text-sm text-gray-800">Ingredients: Tomato, Cheese, Basil</p>
+                    <p class="text-sm font-semibold text-gray-500">$29.99</p>
+                  </div>
+                  <a href="#" class="add-btn" data-name="Meat Pizza" data-price="29.99">Add to Cart</a>
+                </div>
+              </div>
+              <div class="menu-item col-span-2 row-span-2 flex items-center justify-center text-white font-semibold w-48 h-48 overflow-hidden rounded-lg " calories-filter="open" protein-filter="high">
+                <img src="./img/cajunPasta.jpg" class="w-full h-full object-cover" alt="Gallery Item">
+                <div class="add-to-cart">
+                  <div class="text-center mb-2">
+                    <h5 class="font-bold text-lg text-black">Cajun Pasta</h4>
+                    <p class="text-sm text-gray-800">Ingredients: Tomato, Cheese, Basil, Flour Pasta</p>
+                    <p class="text-sm font-semibold text-gray-500">$13.99</p>
+                  </div>
+                  <a href="#" class="add-btn" data-name="Cajun Pasta" data-price="29.99">Add to Cart</a>
+                </div>
+              </div>
+              <div class="menu-item col-span-2 row-span-2 flex items-center justify-center text-white font-semibold w-48 h-48 overflow-hidden rounded-lg" calories-filter="restrictive" protein-filter="low">
+                <img src="./img/tomatoSoup.jpg" class="w-full h-full object-cover" alt="Gallery Item">
+                <div class="add-to-cart">
+                  <div class="text-center mb-2">
+                    <h5 class="font-bold text-lg text-black">Tomato Soup</h4>
+                    <p class="text-sm text-gray-800">Ingredients: Tomato, Cream, Cheese, Basil</p>
+                    <p class="text-sm font-semibold text-gray-500">$10.99</p>
+                  </div>
+                  <a href="#" class="add-btn" data-name="Tomato Soup" data-price="29.99">Add to Cart</a>
+                </div>
+              </div>
+              <div class="menu-item col-span-2 row-span-2 flex items-center justify-center text-white font-semibold w-48 h-48 overflow-hidden rounded-lg " calories-filter="moderate" protein-filter="high">
+                <img src="./img/proteinGrainBowl.avif" class="w-full h-full object-cover" alt="Gallery Item">
+                <div class="add-to-cart">
+                  <div class="text-center mb-2">
+                    <h5 class="font-bold text-lg text-black">Protein Grain Bowl</h4>
+                    <p class="text-sm text-gray-800">Ingredients: Rice, Chicken, and Steak</p>
+                    <p class="text-sm font-semibold text-gray-500">$29.99</p>
+                  </div>
+                  <a href="#" class="add-btn" data-name="Protein Grain Bowl" data-price="29.99">Add to Cart</a>
+                </div>
+              </div>
+            </div>
+        </div>
+        <!-- MENU END -->
+
+        <!-- Cart display -->
+        <!-- Cart popup -->
+        <div id="cart" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+          <div class="bg-white rounded-lg p-6 w-96 relative">
+            <!-- Close button -->
+            <button id="close-cart" class="absolute top-2 right-2 text-gray-500 hover:text-gray-800">
+              ✕
+            </button>
+
+            <!-- Cart content -->
+            <h2 class="font-bold mb-2 text-lg">My Cart</h2>
+            <ul id="cart-items" class="mb-4"></ul>
+            <p>Total: $<span id="cart-total">0.00</span></p>
+            <button id="checkout-button" class="bg-amber-400 hover:bg-yellow-100 text-black px-4 py-2 rounded">
+                Checkout
+            </button>
+          </div>
+        </div>
+
+
+        <!-- ADDED TO CART POPUP -->
+        <div id="popup" class="popup">Added to Cart</div>
+      </div>
+    </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="menu_app.js"></script>
+
+  </body>
+</html>

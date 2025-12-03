@@ -1,0 +1,121 @@
+/* General Styles */
+.navbar{
+    opacity: 0.8;
+    font-family: 'Times New Roman', Times, serif;
+  }
+
+.navbar-nav .nav-link,
+.navbar-brand {
+  color: #fff !important;
+}
+
+
+  /* Container must be positioned relative */
+.menu-item {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Make the image responsive */
+.menu-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Overlay before hover */
+.menu-item::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(205, 203, 204, 0.6); /* soft overlay color */
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+/* Links positioned absolutely */
+.add-to-cart {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 40px;
+  opacity: 0;
+  height: 25%;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.4s ease;
+}
+
+/* Hover state */
+.menu-item:hover::before {
+  top: 0;
+  opacity: 1;
+}
+
+.menu-item:hover .add-to-cart {
+  bottom: 100px;
+  opacity: 1;
+}
+
+/* Link styles */
+.add-to-cart a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  transition: background 0.3s;
+  /* background: #fff;
+  border-radius: 50px; */
+
+}
+
+/* Menu Selector */
+
+.filter-btn {
+  padding: 8px 16px;
+  margin: 4px;
+  border: none;
+  border-radius: 6px;
+  background: #ddd;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: #333;
+  color: #fff;
+}
+
+.menu-item {
+  transition: all 0.3s ease;
+}
+
+.menu-item.hide {
+  display: none;
+}
+
+
+/* added to cart styles */
+
+.popup {
+      position: fixed;
+      top: 20px;
+      /* right: 200px; */
+      background-color: #333;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: all 0.3s ease;
+      z-index: 9999;
+    }
+
+    .popup.show {
+      opacity: 1;
+      transform: translateY(0);
+    }

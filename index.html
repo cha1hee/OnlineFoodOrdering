@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>FOOD</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="./img/favicon.ico" type="image/x-icon" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- NAVBAR START -->
+    <nav class="navbar navbar-dark bg-dark fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand logo-topR" href="#">FOOD</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#reservations">Reservations</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#call-to-order">Call to Order</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- NAVBAR END -->
+
+    <div class="container-fluid g-0">
+      <div
+        class="row above-the-fold"
+        style="background-image: url('img/bigbackground.jpg')"
+      >
+        <div class="row">
+          <!-- <p style="background-image: url('img/bigbackground.jpg')"></p> -->
+          <div
+            id="restaurant-name"
+            class="col-12 col-sm-12"
+            style="padding-left: 10%"
+          >
+            <div class="overlay-text">FOOD!</div>
+            <div class="row"></div>
+            <button id="order-here" class="btn btn-warning">
+              Order Online
+            </button>
+            <button id="call-here" class="btn btn-outline-warning">
+              Call to Order
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="about" class="row About">
+        <h1>About Us</h1>
+        <!-- <div class="row"> -->
+        <div
+          class="col-sm-12 col-md-12 col-lg-5"
+          style="font-size: larger; margin: 10px"
+        >
+          This is a restaurant that serves food. We love food and we love our
+          customers. We hope you enjoy our food as much as we enjoy making it
+          for you. We specialize in food with ingredients and making new
+          recipes. Our pillars of food is mindfulness and health, with these
+          combined we hope to serve our guests with home style meals that taste
+          amazing while avoiding seed oils, with a balanced meal. The only
+          restaurant you can eat everyday! We would love to share more of our
+          love for food We are committed to providing the best service possible
+          and we hope to see you again soon!
+        </div>
+        <div class="col-sm-12 col-md-12 col-lg-6">
+          <div
+            id="carouselExampleIndicators"
+            class="carousel slide"
+            style="text-align: center; margin: 10px 0 10% 0"
+          >
+            <div class="carousel-indicators">
+              <button
+                type="button"
+                data-bs-target="#carouselExampleIndicators"
+                data-bs-slide-to="0"
+                class="active"
+                aria-current="true"
+                aria-label="Slide 1"
+              ></button>
+              <button
+                type="button"
+                data-bs-target="#carouselExampleIndicators"
+                data-bs-slide-to="1"
+                aria-label="Slide 2"
+              ></button>
+              <button
+                type="button"
+                data-bs-target="#carouselExampleIndicators"
+                data-bs-slide-to="2"
+                aria-label="Slide 3"
+              ></button>
+            </div>
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img src="img/gallery-1.jpg" class="d-block w-100" alt="..." />
+              </div>
+              <div class="carousel-item">
+                <img src="img/gallery-2.jpg" class="d-block w-100" alt="..." />
+              </div>
+              <div class="carousel-item">
+                <img src="img/gallery-3.jpg" class="d-block w-100" alt="..." />
+              </div>
+            </div>
+            <button
+              class="carousel-control-prev"
+              type="button"
+              data-bs-target="#carouselExampleIndicators"
+              data-bs-slide="prev"
+            >
+              <span
+                class="carousel-control-prev-icon"
+                aria-hidden="true"
+              ></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button
+              class="carousel-control-next"
+              type="button"
+              data-bs-target="#carouselExampleIndicators"
+              data-bs-slide="next"
+            >
+              <span
+                class="carousel-control-next-icon"
+                aria-hidden="true"
+              ></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- END OF ABOUT -->
+      <!-- START RESERVATIONS -->
+      <div class="row Reservations">
+        <div class="col-3"></div>
+        <div
+          id="reservations"
+          class="col-7 col-sm-6"
+          style="outline: auto; padding: 20px 40px 0px 40px"
+        >
+          <h1>Reservations</h1>
+          <!-- <div class="col-6"> -->
+          <form id="reservation-form">
+            <div class="row">
+              <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input
+                  name="name"
+                  type="text"
+                  class="form-control"
+                  id="name"
+                  placeholder="Enter your name"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Email address</label>
+                <input
+                  name="email"
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  placeholder="Enter your email address"
+                />
+              </div>
+              <div class="col-6">
+                <div class="mb-3">
+                  <label for="partySize">Party size</label>
+                  <select name="partySize" class="form-control" id="partySize">
+                    <option>Choose...</option>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="mb-3">
+                  <label for="date">Date</label>
+                  <input
+                    name="date"
+                    type="date"
+                    class="form-control"
+                    id="date"
+                    name="date"
+                  />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+          </form>
+          <div class="col-6">
+            <img src="" alt="" />
+          </div>
+          <!-- </div> -->
+        </div>
+      </div>
+      <!-- END OF RESERVATIONS -->
+      <div class="row"></div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

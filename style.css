@@ -1,0 +1,154 @@
+/* General Styles */
+.navbar{
+    opacity: 0.8;
+    font-family: 'Times New Roman', Times, serif;
+    z-index: 1000;
+  }
+
+.above-the-fold {
+  /* width: 100%; */
+  height: auto;
+  display: block;
+  padding: 0%;
+  margin: 0%;
+  /* background-attachment: fixed; */
+  padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  position: relative;
+}
+
+#restaurant-name {
+  position: relative;
+  top: 350px;
+
+  /* display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1; */
+}
+
+.overlay-text {
+  /* position: relative;
+  top: 250px; */
+  
+  color: rgb(218, 239, 224);
+  text-shadow: 0px 0px 10px rgb(54, 38, 38);
+  font-size: 128px;
+  font-weight: bold;
+  font-family: 'Times New Roman', Times, serif;
+  z-index: 2;
+}
+
+#order-here, #call-here {
+  /* position: relative; */
+  /* bottom: 350px; */
+  /* left: 5%; */
+  font-size: 24px;
+  font-weight: bold;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.About {
+  /* font-size: 100px; */
+  /* font-weight: bold; */
+  font-family: 'Times New Roman', Times, serif;
+  /* text-align: center; */
+  /* margin-top: 50px;
+  margin-bottom: 50px; */
+}
+.About h1 {
+  font-size: 84px;
+  font-weight: bold;
+  font-family: 'Times New Roman', Times, serif;
+  text-align: center;
+  /* margin-top: 50px;
+  margin-bottom: 50px; */
+}
+
+#carouselExampleIndicators {
+  margin-top: 50px;
+  margin-bottom: 50px;
+  margin-right: 50px;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+
+
+
+/* Ex Small screens (less than 576px) */
+@media (max-width: 575.98px) {
+  .overlay-text {
+  /* position: relative;
+  top: 250px; */
+  
+  /* color: rgb(1, 92, 27); */
+  text-shadow: 0px 0px 10px rgb(54, 38, 38);
+  font-size: 128px;
+  font-weight: bold;
+  font-family: 'Times New Roman', Times, serif;
+  z-index: 2;
+  }
+  #restaurant-name {
+  position: relative;
+  top: 150px;
+
+}
+.above-the-fold
+{
+  background-size: cover;
+  /* height: auto; */
+  padding-bottom: 75%; /* 4:3 Aspect Ratio */
+}
+
+}
+
+/* Small screens (< 768px) */
+@media (max-width: 767.5px) {
+  .overlay-text {
+  /* position: relative;
+  top: 250px; */
+  
+  /* color: rgb(24, 1, 92); */
+  text-shadow: 0px 0px 10px rgb(54, 38, 38);
+  font-size: 128px;
+  font-weight: bold;
+  font-family: 'Times New Roman', Times, serif;
+  z-index: 2;
+  }
+  #restaurant-name {
+  position: relative;
+  top: 250px;
+
+  /* display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1; */
+}
+}
+
+/* Medium screens (< 992px) */
+@media (max-width: 992px) {
+  body {
+    background-color: #d4edda;
+    font-size: 20px;
+  }
+  
+}
+
+/* Large screens (≥ 992px */
+@media (min-width: 992px) {
+  body {
+    background-color: #c3e6cb;
+    font-size: 22px;
+  }
+  #about {
+  margin-top: 50px;
+  margin-bottom: 50px;
+  padding-left: 50px;
+}
+}

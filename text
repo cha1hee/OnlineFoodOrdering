@@ -1,0 +1,89 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Submit Form Example</title>
+</head>
+<body>
+  <h1>Contact form</h1>
+
+  <form id="contactForm">
+    <label>
+      Name
+      <input name="name" type="text" required />
+    </label>
+    <br/>
+    <label>
+      Email
+      <input name="email" type="email" required />
+    </label>
+    <br/>
+    <label>
+      Message
+      <textarea name="message" required></textarea>
+    </label>
+    <br/>
+    <button type="submit">Send</button>
+  </form>
+
+  <pre id="result"></pre>
+
+  <script>
+    // Strict, modern JS
+    (function() {
+      const form = document.getElementById('contactForm');
+      const resultEl = document.getElementById('result');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault(); // stop regular navigation/POST
+
+        // Convert form inputs to an object
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries()); // { name, email, message }
+
+        // --- Manipulate / sanitize locally ---
+        data.name = data.name.trim();
+        data.email = data.email.trim().toLowerCase();
+        data.message = data.message.trim();
+
+        // small client-side validation
+        if (!data.name || !data.email || !data.message) {
+          resultEl.textContent = 'Please fill every field.';
+          return;
+        }
+        // derived field example: add timestamp and wordcount
+        data.clientReceivedAt = new Date().toISOString();
+        data.wordCount = data.message.split(/\s+/).filter(Boolean).length;
+
+        // Show local preview
+        resultEl.textContent = 'Sending...\n' + JSON.stringify(data, null, 2);
+
+        try {
+          // Send JSON to backend
+          const resp = await fetch('/api/contact', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+              // If you use CSRF tokens, include them here (e.g. 'X-CSRF-Token')
+            },
+            body: JSON.stringify(data),
+            // credentials: 'include' // use if you need cookies/session auth
+          });
+
+          if (!resp.ok) {
+            const text = await resp.text();
+            throw new Error(`${resp.status} ${resp.statusText} - ${text}`);
+          }
+          const body = await resp.json();
+          resultEl.textContent = 'Server response:\n' + JSON.stringify(body, null, 2);
+        } catch (err) {
+          console.error('Network or server error', err);
+          resultEl.textContent = 'Error: ' + err.message;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
